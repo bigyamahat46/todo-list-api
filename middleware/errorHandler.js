@@ -1,48 +1,13 @@
 
-function errorHandler(error, req, res, next) {
-  console.error("Error:", error.message);
+const errorHandler = (err, req, res, next) => {
+  console.error(err.stack);
 
-  // Invalid JSON format
-  if (error.type === "entity.parse.failed") {
-    return res.status(400).json({
-      message: "Invalid JSON format"
-    });
-  }
+  const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
 
-  // Mongoose validation errors
-  if (error.name === "ValidationError") {
-    return res.status(400).json({
-      message: error.message
-    });
-  }
-
-  // Invalid MongoDB ID or data format
-  if (error.name === "CastError") {
-    return res.status(400).json({
-      message: "Invalid data format"
-    });
-  }
-
-  // Database connection errors
-  if (
-    error.name === "MongooseServerSelectionError" ||
-    error.name === "MongoNetworkError" ||
-    error.name === "MongoNetworkTimeoutError"
-  ) {
-    return res.status(500).json({
-      message: "Database connection error"
-    });
-  }
-
-  // Handle custom status codes
-  const statusCode = error.statusCode || 500;
-
-  // Unexpected server errors
-  return res.status(statusCode).json({
-    message: statusCode === 404
-      ? error.message
-      : "Internal server error"
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || "Internal Server Error"
   });
-}
+};
 
 module.exports = errorHandler;
