@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 
 const taskRoutes = require("./routes/taskRoutes");
+const errorHandler = require("./middleware/errorHandler");
 
 dotenv.config();
 
@@ -23,38 +24,14 @@ app.get("/", (req, res) => {
 app.use("/api/tasks", taskRoutes);
 
 // Handle unknown routes
-app.use((req, res) => {
-  res.status(404).json({
-    message: "Route not found"
-  });
+app.use((req, res, next) => {
+  const error = new Error("Route not found");
+  error.statusCode = 404;
+  next(error);
 });
 
 // Global error handler
-app.use((error, req, res, next) => {
-  console.error(error);
-
-  if (error.type === "entity.parse.failed") {
-    return res.status(400).json({
-      message: "Invalid JSON format"
-    });
-  }
-
-  if (error.name === "ValidationError") {
-    return res.status(400).json({
-      message: error.message
-    });
-  }
-
-  if (error.name === "CastError") {
-    return res.status(400).json({
-      message: "Invalid data format"
-    });
-  }
-
-  res.status(500).json({
-    message: "Internal server error"
-  });
-});
+app.use(errorHandler);
 
 // Connect to MongoDB and start server
 const PORT = process.env.PORT || 5000;
