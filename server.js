@@ -30,12 +30,13 @@ app.use((req, res, next) => {
   next(error);
 });
 
-// Global error handler
+// Global error handling middleware
 app.use(errorHandler);
 
-// Connect to MongoDB and start server
+// Server port
 const PORT = process.env.PORT || 5000;
 
+// MongoDB connection and server startup
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
