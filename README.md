@@ -31,9 +31,6 @@ The Todo List REST API is a backend application developed using Node.js, Express
 ```text
 todo-list-api/
 │
-├── middleware/
-│   └── error.js
-│
 ├── models/
 │   └── Task.js
 │
@@ -43,7 +40,6 @@ todo-list-api/
 ├── .env.example
 ├── .gitignore
 ├── DATABASE.md
-├── db.js
 ├── package.json
 ├── request.http
 └── server.js
