@@ -1,6 +1,10 @@
 
 # Todo List REST API
 
+## Project Description
+
+The Todo List REST API is a backend application developed using Node.js, Express.js, and MongoDB. It allows users to create, read, update, and delete tasks through REST API endpoints.
+
 ## Features
 
 - Create new tasks.
