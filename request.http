@@ -1,0 +1,75 @@
+
+# ==============================================================
+# To-Do List REST API
+# Open in VS Code with the REST Client extension.
+# Start the server using: npm run dev
+# Click Send Request above each request.
+#
+# IMPORTANT:
+# Send "Create a task" FIRST.
+# @taskId automatically retrieves the ID of the created task.
+# ==============================================================
+
+@host = http://localhost:5000
+@taskId = {{createTask.response.body.$._id}}
+
+### Get all tasks
+GET {{host}}/api/tasks
+
+### Create a task
+# @name createTask
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn REST API",
+  "description": "Practice Node.js and MongoDB",
+  "isCompleted": false,
+  "dueDate": "2026-12-20"
+}
+
+### Get the newly created task
+GET {{host}}/api/tasks/{{taskId}}
+
+### Get completed tasks
+GET {{host}}/api/tasks?completed=true
+
+### Get incomplete tasks
+GET {{host}}/api/tasks?completed=false
+
+### Update a task
+PATCH {{host}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### Update task title and description
+PATCH {{host}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Learn Node.js and Express",
+  "description": "Complete my REST API assignment"
+}
+
+### Test invalid task (400 Bad Request)
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "This task has no title"
+}
+
+### Test invalid task ID (400 Bad Request)
+GET {{host}}/api/tasks/invalid123
+
+### Test non-existent task (404 Not Found)
+GET {{host}}/api/tasks/000000000000000000000000
+
+### Test invalid completion filter (400 Bad Request)
+GET {{host}}/api/tasks?completed=yes
+
+### Delete a task
+DELETE {{host}}/api/tasks/{{taskId}}
